@@ -1,0 +1,279 @@
+.dayView {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.dayHeader {
+  padding: 16px 24px;
+  border-bottom: 1px solid #dadce0;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dateInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dayNumber {
+  font-size: 48px;
+  font-weight: 400;
+  color: #3c4043;
+  line-height: 1;
+}
+
+.dayNumber.today {
+  color: #1a73e8;
+  font-weight: 500;
+}
+
+.dayDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dayName {
+  font-size: 22px;
+  font-weight: 400;
+  color: #3c4043;
+}
+
+.holidayBadge {
+  font-size: 14px;
+  color: #5f6368;
+  font-weight: 500;
+}
+
+.allDaySection {
+  display: flex;
+  border-bottom: 1px solid #dadce0;
+  background: #ffffff;
+  min-height: 48px;
+  position: sticky;
+  top: 97px;
+  z-index: 9;
+}
+
+.allDayLabel {
+  width: 80px;
+  padding: 12px;
+  font-size: 11px;
+  color: #70757a;
+  border-right: 1px solid #dadce0;
+  text-align: right;
+  background: #f8f9fa;
+}
+
+.allDayEvents {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.allDayEvent {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  border-left: 3px solid;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.allDayEvent:hover {
+  opacity: 0.9;
+}
+
+.timeGrid {
+  display: flex;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.timeLabels {
+  width: 80px;
+  border-right: 1px solid #dadce0;
+  background: #ffffff;
+  position: sticky;
+  left: 0;
+  z-index: 8;
+}
+
+.timeLabel {
+  height: 60px;
+  padding-right: 12px;
+  text-align: right;
+  font-size: 12px;
+  color: #70757a;
+  border-bottom: 1px solid #dadce0;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.dayColumn {
+  flex: 1;
+  position: relative;
+}
+
+.timeSlot {
+  height: 60px;
+  border-bottom: 1px solid #e8eaed;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+}
+
+.timeSlot:hover {
+  background: #f8f9fa;
+}
+
+.eventBlock {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.eventBlock:hover {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.eventTime {
+  font-weight: 500;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.eventTitle {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.eventLocation {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.eventDescription {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 4px;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Availability status styles */
+.busy {
+  opacity: 1;
+}
+
+.available {
+  opacity: 0.85;
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.outOfOffice {
+  opacity: 0.7;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.1) 10px,
+    rgba(255, 255, 255, 0.1) 20px
+  ) !important;
+  border-style: double;
+  border-width: 3px;
+}
+
+.availabilityBadge {
+  font-size: 10px;
+  margin-top: 4px;
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+.availabilityLabel {
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.recurringBadge {
+  font-size: 10px;
+  margin-top: 4px;
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+.recurringLabel {
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .dayHeader {
+    padding: 12px 16px;
+  }
+  
+  .dayNumber {
+    font-size: 36px;
+  }
+  
+  .dayName {
+    font-size: 18px;
+  }
+  
+  .timeLabel {
+    width: 60px;
+    font-size: 11px;
+    height: 48px;
+  }
+  
+  .timeSlot {
+    height: 48px;
+  }
+  
+  .allDayLabel {
+    width: 60px;
+    padding: 8px;
+  }
+  
+  .eventBlock {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Google Maps API Key</title>
+</head>
+<body>
+    <h1>Testing Google Maps API Key</h1>
+    <p>Open browser console (F12) to see results</p>
+    
+    <script>
+        const API_KEY = 'AIzaSyBp_rRc3zctq3FJAsDzRJFuBDKExzm0Wq4';
+        
+        function testAPIKey() {
+            console.log('Testing API key:', API_KEY);
+            
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&libraries=places&callback=initMap`;
+            script.async = true;
+            script.defer = true;
+            
+            script.onerror = function() {
+                console.error('❌ Script failed to load - API key is blocked!');
+                console.error('Check: 1) Billing account, 2) API restrictions, 3) Places API enabled');
+            };
+            
+            document.head.appendChild(script);
+        }
+        
+        function initMap() {
+            console.log('✅ API key works! Google Maps loaded successfully');
+            
+            if (window.google && window.google.maps && window.google.maps.places) {
+                console.log('✅ Places API is available');
+                
+                // Test autocomplete
+                const service = new google.maps.places.AutocompleteService();
+                service.getPlacePredictions({
+                    input: 'Mumbai',
+                    types: ['geocode']
+                }, (predictions, status) => {
+                    if (status === google.maps.places.PlacesServiceStatus.OK) {
+                        console.log('✅ Autocomplete works! Found', predictions.length, 'results');
+                        console.log('Sample result:', predictions[0]);
+                    } else {
+                        console.error('❌ Autocomplete error:', status);
+                    }
+                });
+            } else {
+                console.error('❌ Places API not available');
+            }
+        }
+        
+        window.initMap = initMap;
+        testAPIKey();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,209 @@
+.mobileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #202124;
+  color: #e8eaed;
+  border-bottom: 1px solid #3c4043;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menuButton {
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.menuButton:hover {
+  background: #3c4043;
+}
+
+.headerCenter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #e8eaed;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.headerTitle:hover {
+  background: #3c4043;
+}
+
+.dropdownButton {
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 2px;
+}
+
+.navButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e8eaed;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: all 0.2s;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+  opacity: 1;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.navButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.navButton:active {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0.95);
+}
+
+.navButton:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.headerIcons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconButton {
+  background: transparent;
+  border: none;
+  color: #e8eaed;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconButton:hover {
+  background: #3c4043;
+}
+
+.viewSelect {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e8eaed;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: inherit;
+  min-width: 80px;
+}
+
+.viewSelect:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.viewSelect:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.viewSelect option {
+  background: #202124;
+  color: #e8eaed;
+}
+
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ea4335 0%, #fbbc04 50%, #34a853 75%, #4285f4 100%);
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.fabIcon {
+  font-weight: 300;
+  line-height: 1;
+}
+
+.appContainer {
+  background: #202124;
+  min-height: 100vh;
+  color: #e8eaed;
+}
+
+/* Keep mobile header visible for Schedule view on all screen sizes */
+@media (min-width: 768px) {
+  .mobileHeader {
+    display: flex;
+  }
+  
+  .headerCenter {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+

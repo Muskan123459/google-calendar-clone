@@ -1,0 +1,354 @@
+.scheduleContainer {
+  background: #202124;
+  color: #e8eaed;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.monthSection {
+  margin-bottom: 0;
+}
+
+.monthBanner {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
+  padding: 24px 20px;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.monthBanner::before,
+.monthBanner::after {
+  z-index: 1;
+}
+
+/* Winter Theme (Dec, Jan, Feb) - Dark night sky with stars */
+.monthBanner.winter {
+  background: linear-gradient(90deg, #1a2332 0%, #2d3e4f 50%, #3a4a5a 100%);
+  border-bottom: 1px solid rgba(100, 100, 100, 0.3);
+}
+
+.monthBanner.winter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    /* Small stars */
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.9) 1px, transparent 1.5px),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 1px, transparent 1.5px),
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.9) 1px, transparent 1.5px),
+    radial-gradient(circle at 65% 28%, rgba(255, 255, 255, 0.8) 1px, transparent 1.5px),
+    radial-gradient(circle at 80% 22%, rgba(255, 255, 255, 0.9) 1px, transparent 1.5px),
+    radial-gradient(circle at 90% 30%, rgba(255, 255, 255, 0.7) 1px, transparent 1.5px);
+  background-size: 100% 100%;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+.monthBanner.winter::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(180deg, rgba(60, 60, 60, 0.5) 0%, rgba(80, 80, 80, 0.3) 100%);
+  z-index: 1;
+}
+
+/* Spring Theme (Mar, Apr, May) - Teal green with subtle vertical bands */
+.monthBanner.spring {
+  background: linear-gradient(90deg, #4a7c7a 0%, #5a8c8a 30%, #6a9c9a 100%);
+  border-bottom: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.monthBanner.spring::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    /* Subtle vertical bands on left */
+    repeating-linear-gradient(90deg, 
+      rgba(74, 124, 122, 0.8) 0px,
+      rgba(74, 124, 122, 0.9) 2px,
+      rgba(74, 124, 122, 0.8) 4px,
+      rgba(90, 140, 138, 0.7) 6px,
+      rgba(90, 140, 138, 0.8) 8px,
+      rgba(90, 140, 138, 0.7) 10px
+    );
+  background-size: 30% 100%;
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.monthBanner.spring::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(76, 175, 80, 0.5);
+  z-index: 1;
+}
+
+/* Summer Theme (Jun, Jul, Aug) - Bright warm gradient */
+.monthBanner.summer {
+  background: linear-gradient(90deg, #ffb347 0%, #ffd89b 50%, #fff4e6 100%);
+  border-bottom: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.monthBanner.summer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background: radial-gradient(ellipse at right center, rgba(255, 255, 200, 0.3) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.monthBanner.summer::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 193, 7, 0.5);
+  z-index: 1;
+}
+
+/* Autumn Theme (Sep, Oct, Nov) - Warm sunset gradient */
+.monthBanner.autumn {
+  background: linear-gradient(90deg, #cd853f 0%, #daa520 50%, #ffd700 100%);
+  border-bottom: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+.monthBanner.autumn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at right top, rgba(255, 215, 0, 0.2) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.monthBanner.autumn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 140, 0, 0.5);
+  z-index: 1;
+}
+
+.monthBannerContent {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+  padding: 8px 0;
+}
+
+.monthText {
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.daySection {
+  padding: 0;
+  margin: 0 0 8px 0;
+  cursor: pointer;
+}
+
+.daySection:hover {
+  opacity: 0.9;
+}
+
+.dayLabel {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #9aa0a6;
+  font-weight: 500;
+}
+
+.clickableDay {
+  cursor: pointer;
+  transition: all 0.2s;
+  border-radius: 4px;
+  margin: 0 8px;
+  padding: 12px 20px;
+  user-select: none;
+}
+
+.clickableDay:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8eaed;
+  transform: translateX(4px);
+}
+
+.clickableDay:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.todayCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.todayText {
+  color: #e8eaed;
+  font-weight: 400;
+}
+
+.eventBar {
+  margin: 0 20px 8px 20px;
+  padding: 12px 16px;
+  background: #00897b;
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.eventBar:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.eventBar:active {
+  transform: translateX(2px);
+}
+
+.eventIcon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.eventTime {
+  font-size: 12px;
+  opacity: 0.9;
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+/* Availability status styles */
+.busy {
+  opacity: 1;
+}
+
+.available {
+  opacity: 0.85;
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.outOfOffice {
+  opacity: 0.7;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.1) 10px,
+    rgba(255, 255, 255, 0.1) 20px
+  ) !important;
+  border-style: double;
+  border-width: 3px;
+}
+
+.availabilityLabel {
+  margin-left: 8px;
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.recurringLabel {
+  margin-left: 8px;
+  font-size: 12px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.emptyDay {
+  padding: 8px 20px;
+}
+
+.emptyDayHint {
+  padding: 8px 20px;
+  color: #5f6368;
+  font-size: 13px;
+  font-style: italic;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 20px;
+  border-left: 2px solid transparent;
+  padding-left: 16px;
+}
+
+.emptyDayHint:hover {
+  color: #9aa0a6;
+  border-left-color: #5f6368;
+  transform: translateX(4px);
+}
+
+.weekRangeContainer {
+  padding: 12px 20px 8px 20px;
+}
+
+.weekRange {
+  font-size: 12px;
+  color: #5f6368;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 0;
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .scheduleContainer {
+    background: #202124;
+  }
+}
+
